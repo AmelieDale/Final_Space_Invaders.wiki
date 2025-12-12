@@ -267,7 +267,7 @@ if alien_count < self.previous_alien_count:
 
 ![Start Screen with Graphics](https://github.com/user-attachments/assets/5e974bf2-3835-4764-814b-9f9257d4da05)
 
-Entry 10: Final Integration
+### Entry 10: Final Integration
 
 **Overview:** Incorporated my requirement into the main game loop of the project. 
 
