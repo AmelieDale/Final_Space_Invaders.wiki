@@ -61,8 +61,8 @@ Each entry has the following:
 **Purpose:** Introducing the first invader into the game. This stage establishes the foundation for the full alien array by creating an Alien class, organising sprite assets, and confirming that aliens can be instantiated and rendered correctly within the main game loop. (Code, 21)
 
 **Contains:**
-- Added Alien class
-- Added a Graphics/ folder to store alien sprite images
+- Added Alien class (Code, 21)
+- Added a Graphics/ folder to store alien sprite images. (Code, 21)
 - Added an aliens sprite group to the Game class for managing all invader instance
 - Added test code inside the Game class to spawn a red alien to confirm rendering work
 - Using Reference 1 to help support and learn Space Invaders. 
@@ -255,7 +255,7 @@ if alien_count < self.previous_alien_count:
 **Purpose:** To enhance the presentation quality of the start menu by introducing custom typography and adding a visual graphic asset. This update supports a more polished and thematic introduction to the game, improving user experience before gameplay begins.
 
 **Contains:** 
-- Imported custom font files for the title text and animated graphic element
+- Imported custom font files for the title text (Nguyen, 2024) and animated graphic element ((FontSpace, 2000). 
 - Updated `draw_start_menu()` to use the custom font
 - Added a start screen graphic element beneath the title
 - Used horizontal scrolling logic for the graphic using `inv_x1`, `inv_x2`, and `inv_speed` to create a continuous animated effect.
@@ -299,7 +299,10 @@ The final implementation also goes beyond the brief by:
 
 * Reference 2 - Nguyen, F. (2024). retrotech - Search - dafont.com. [online] Dafont.com. Available at: https://www.dafont.com/search.php?q=retrotech [Accessed 20 Nov. 2025].
 
-* Reference 3 - NumPy Developers, 2024. NumPy Documentation. Available at: https://numpy.org/doc/
+* Reference 3 - FontSpace (2000) Invaders Font, designed by dustBUST. Available at: [https://www.fontspace.com/invaders-font-f2504](https://www.fontspace.com/invaders-font-f2504?utm_source=chatgpt.com)
+ (Accessed: 20 Nov. 2025).
+
+* Reference 4 - NumPy Developers, 2024. NumPy Documentation. Available at: https://numpy.org/doc/
  [Accessed 18 Nov. 2025].
 
 # **Holly Dickinson:**
