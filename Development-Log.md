@@ -14,6 +14,12 @@ By establishing these goals early and planning, we were able to prioritise tasks
 
 This planning phase helped ensure our project remained structured, achievable, and adaptable throughout development.
 
+Please note that our development history is split across two repositories. The commit links in this wiki are to our original project repository, where most of the feature development and testing took place. During integration we experienced issues merging our branches, meaning the full commit history was unable to be stored in a single repository. 
+
+To resolve this, we created this repository to allow easy access to the final game, and each members game component. Whilst the commit history remains in the old repository, the wiki and issues have both been cloned to this repository.
+
+Link to old repository: [Holly-Amelie-Space-Invaders](https://github.com/[HollyDBNU/Holly-Amelie-Space-Invaders](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders)
+
 # **Amelie Dale:**
 
 This section of the development log documents the full process of fulfilling the following requirement:
