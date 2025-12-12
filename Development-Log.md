@@ -267,6 +267,16 @@ if alien_count < self.previous_alien_count:
 
 ![Start Screen with Graphics](https://github.com/user-attachments/assets/5e974bf2-3835-4764-814b-9f9257d4da05)
 
+Entry 10: Final Integration
+
+**Overview:** Incorporated my requirement into the main game loop of the project. 
+
+**What I added:**
+- Connected my classes to `MAINGAME.py`
+- Integrated collision logic
+- Ensured compatibility with other requirements
+- Tested the integrated build upon completion
+
 ### Summary
 
 In summary, the alien fleet now performs all behaviours listed in the requirement, as well as enhanced movement modes. 
