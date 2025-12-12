@@ -32,7 +32,7 @@ Each entry has the following:
 
 **Commit:** [Initial Project Setup](274ab7772c40f0fc4d343b570348b52f01eb8df5)
 
-**Purpose:** Creating a base PyGame window onto which we can build our space invaders game as well as a main loop that the rest of the mechanics can be built on.
+**Purpose:** Creating a base PyGame window onto which we can build our space invaders game as well as a main loop that the rest of the mechanics can be built on.(Code, 2021)
 
 **Contains:**
 - PyGame Initialisation
@@ -52,7 +52,7 @@ Each entry has the following:
 
 **Commit:** [Add Alien Class and integrate basic alien rendering into game loop](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/02a831d0059caed7f5c13cefeb4fa35b9789ad8f)
 
-**Purpose:** Introducing the first invader into the game. This stage establishes the foundation for the full alien array by creating an Alien class, organising sprite assets, and confirming that aliens can be instantiated and rendered correctly within the main game loop.
+**Purpose:** Introducing the first invader into the game. This stage establishes the foundation for the full alien array by creating an Alien class, organising sprite assets, and confirming that aliens can be instantiated and rendered correctly within the main game loop. (Code, 21)
 
 **Contains:**
 - Added Alien class
@@ -70,7 +70,7 @@ Each entry has the following:
 
 **Commit:** [Implement NumPy-based alien grid generation](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/fa432e9c519ec7e820bf78f698c22251134f1c52)
 
-**Purpose:** To place the aliens using a scalable, efficient system that generates the entire alien fleet automatically. Using NumPy's vectorised operations enables consistent grid formation, clean code, and the option to extend to harder levels later on.
+**Purpose:** To place the aliens using a scalable, efficient system that generates the entire alien fleet automatically. Using NumPy's vectorised operations enables consistent grid formation, clean code, and the option to extend to harder levels later on. (reference numpy)
 
 **Contains:**
 - Added an `alien_grid()` method that builds the formation of aliens using NumPy-generated coordinate arrays
@@ -88,7 +88,7 @@ Each entry has the following:
 
 **Commit:**[Add horizontal movement and edge-triggered downward shift](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/a8cec4b5615ef753f2baacdf8380f430e73a881e)
 
-**Purpose:** To give the alien fleet authentic Space-Invaders-style behaviour by enabling horizontal movement, detecting screen-edge collisions, and triggering a vertical drop when the formation changes direction. This creates the classic sweeping descent pattern and lays the groundwork for increasing difficulty as play continues.
+**Purpose:** To give the alien fleet authentic Space-Invaders-style behaviour by enabling horizontal movement, detecting screen-edge collisions, and triggering a vertical drop when the formation changes direction. This creates the classic sweeping descent pattern and lays the groundwork for increasing difficulty as play continues.(reference clear code)
 
 **Contains:**
 - Integrated horizontal movement by updating all aliens each frame using `self.alien_direction * self.alien_speed`.
@@ -109,7 +109,7 @@ Testing Performed:
 
 **Commit**: [Add Laser class and implement timed random alien firing](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/38fdb2e4d49b11302a77544ab43d1e24dffd4371)
 
-**Purpose:** To introduce enemy projectile behaviour by allowing aliens to shoot at regular intervals. This update adds the dedicated Laser class, integrates timed firing through Pygame’s event system, and ensures fired lasers behave correctly within the game world. This is a key step toward enabling full combat interactions between the player and the alien fleet.
+**Purpose:** To introduce enemy projectile behaviour by allowing aliens to shoot at regular intervals. This update adds the dedicated Laser class, integrates timed firing through Pygame’s event system, and ensures fired lasers behave correctly within the game world. This is a key step toward enabling full combat interactions between the player and the alien fleet. reference cc
 
 **Contains:** 
 - Added a new laser class for enemy projectiles
@@ -136,7 +136,7 @@ if event.type == ALIENLASER:
 
 **Commit:** [Increase Aliens speed when killed](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/99b46ec39e60fbb53938f4d2ecdb3a07c2548d93)
 
-**Purpose:** To implement the requirement that the alien formation becomes progressively faster as their numbers decrease. This introduces dynamic difficulty scaling, reflecting the original Space Invaders behaviour where the final few aliens move significantly faster than the full formation.
+**Purpose:** To implement the requirement that the alien formation becomes progressively faster as their numbers decrease. This introduces dynamic difficulty scaling, reflecting the original Space Invaders behaviour where the final few aliens move significantly faster than the full formation. 
 
 **Contains:**
 - Logic in check_alien_speed_up() to increase alien_speed whenever the alien count decreases
@@ -187,7 +187,7 @@ Verified the menu renders correctly on launch, including title and three selecta
 
 **Commit:** [Integrate start menu, difficulty selection, and NumPy alien updates](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/1dd2a826c498837ddddd2f295c06701918494fb8#diff-309aee6e617234ad6c72c0981a7e37d079d849d623130d387854caab348db4b0L18-R250)
 
-**Purpose:** To configure game behaviour based on selected difficulty and connect this into the alien movement system and timed alien shooting mechanic.
+**Purpose:** To configure game behaviour based on selected difficulty and connect this into the alien movement system and timed alien shooting mechanic. To implement this I used NumPy to generate alien patterns (NumPy Developers, 2024)
 
 **Contains:** 
 - Added `set_difficulty(level)` to configure:
@@ -202,10 +202,10 @@ Verified the menu renders correctly on launch, including title and three selecta
 - Ensured the main loop listens for `ALIENLASER `and triggers `alien_shoot()` accordingly
 
 **Testing Performed:**
-- Raised and resolved Issue #1: [Menu buttons drawn but clicks do not register.](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/issues/1)
-- Raised and resolved Issue #2: [Aliens stop moving left/right when NumPy movement patterns are enabled](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/issues/2)
-- Raised and resolved Issue #16: [Vertical distortion when aliens die in Medium and Hard](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/issues/16)
-- Raised and resolved Issue #17: [Fleet does not move down on wall collision in Medium/Hard (NumPy movement enabled)](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/issues/17)
+- Raised and resolved Issue #1: [Menu buttons drawn but clicks do not register.](https://github.com/AmelieDale/Final_Space_Invaders/issues/2)
+- Raised and resolved Issue #2: [Aliens stop moving left/right when NumPy movement patterns are enabled](https://github.com/AmelieDale/Final_Space_Invaders/issues/3)
+- Raised and resolved Issue #6: [Vertical distortion when aliens die in Medium and Hard](https://github.com/AmelieDale/Final_Space_Invaders/issues/6)
+- Raised and resolved Issue #7: [Fleet does not move down on wall collision in Medium/Hard (NumPy movement enabled)](https://github.com/AmelieDale/Final_Space_Invaders/issues/7)
 - Visually confirmed that each level has a fleet in a coherent grid, and movement is expected. 
   - Easy:
 
@@ -256,7 +256,7 @@ if alien_count < self.previous_alien_count:
 - Supported by using Reference 2.
 
 **Testing Performed:**
-- Raised and Resolved Issue #11: [Rotating invader banner stops mid-loop on start screen](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/issues/11) 
+- Raised and Resolved Issue #4: [Rotating invader banner stops mid-loop on start screen](https://github.com/AmelieDale/Final_Space_Invaders/issues/4) 
 - Visual confirmation of start screen displaying correctly:
 
 ![Start Screen with Graphics](https://github.com/user-attachments/assets/5e974bf2-3835-4764-814b-9f9257d4da05)
@@ -283,7 +283,8 @@ The final implementation also goes beyond the brief by:
 
 * Reference 2 - Nguyen, F. (2024). retrotech - Search - dafont.com. [online] Dafont.com. Available at: https://www.dafont.com/search.php?q=retrotech [Accessed 20 Nov. 2025].
 
-* Reference 3 - Williams, A. (2024). PyTutorial | How to Install NumPy in Python. [online] Pytutorial.com. Available at: https://pytutorial.com/how-to-install-numpy-in-python/ [Accessed 28 Nov. 2025].
+* Reference 3 - NumPy Developers, 2024. NumPy Documentation. Available at: https://numpy.org/doc/
+ [Accessed 18 Nov. 2025].
 
 # **Holly Dickinson:**
 
