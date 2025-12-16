@@ -19,7 +19,7 @@ To resolve this, we created this repository to allow easy access to the final ga
 Link to old repository: [Holly-Amelie-Space-Invaders](https://github.com/[HollyDBNU/Holly-Amelie-Space-Invaders](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders))
 
 
-# **Amelie Dale:**
+# Amelie Dale
 
 This section of the development log documents the full process of fulfilling the following requirement:
 
@@ -105,7 +105,7 @@ Each entry has the following:
 - Removed old redundant update call so alien movement is now fully handled through the modified update system.
 - Ensured movement and edge-checking are called each frame through the run() loop.
 
-Testing Performed:
+**Testing Performed:**
 - Aliens confirmed to be moving down when hitting the edge
 - Aliens moving at a consistent speed and changing direction when hitting the edge
 - Logic applied to entire fleet
@@ -138,7 +138,7 @@ Visually confirmed that each spawned laser appears at the correct location and m
 
 
 
-Entry 6:
+Entry 6
 Commit: Increase Aliens speed when killed
 
 Purpose: To implement the requirement that the alien formation becomes progressively faster as their numbers decrease. This introduces dynamic difficulty scaling, reflecting the original Space Invaders behaviour where the final few aliens move significantly faster than the full formation.
@@ -337,7 +337,7 @@ Reference 3 - FontSpace (2000) Invaders Font, designed by dustBUST. Available at
 Reference 4 - NumPy Developers, 2024. NumPy Documentation. Available at: https://numpy.org/doc/
 [Accessed 18 Nov. 2025].
 
-Holly Dickinson:
+Holly Dickinson
 Obstacle Requirement
 Entry: Obstacle Development and Debugging
 Commit: Implement obstacle class with grid-based blocks
@@ -420,7 +420,7 @@ Then back to 3
 Finally aligned spacing with CELL_SIZE
 This resulted in more consistent proportions.
 
-How I Used the References:
+How I Used the References
 When creating my obstacle system, I followed examples from online tutorials that demonstrated how Space Invaders obstacles are typically built using grids of blocks.
 
 Reference 1-> Code, C. (2025). Space Invaders Python Code Github - Search Videos. [online] Youtube.com. Available at: https://www.bing.com/videos/search?q=space+invaders+python+code+github&&view=detail&mid=5F769E8800F87FCE775F5F769E8800F87FCE775F&FORM=VAMGZC [Accessed 2 Jul. 2021].
@@ -503,8 +503,7 @@ This system ensured lasers fired at a controlled rate while supporting simple au
 
 
 
-##Added Boundary Control and Reset Functionality
-
+Added Boundary Control and Reset Functionality
 To ensure stable and consistent gameplay, I introduced boundary's and a reset system were introduced. The boundary logic keeps the spaceship within the playable area, preventing it from moving past either edge. And the reset method was implemented to reposition the player at the start of each round and clear any active lasers. Together, these features created a functional space ship
 
 References
@@ -514,7 +513,7 @@ Reference 2-> Maranan, M. (2023). How to Create a Space Invaders Game in Python 
 
 Studio, E. (2022). The Monogram Font | dafont.com. [online] Dafont.com. Available at: https://www.dafont.com/the-monogram.font [Accessed 8 Dec. 2025].
 
-Laser Requirment
+Laser Requirement
 Entry: Laser Development and Debugging
 Commit: Implement Laser sprite with movement and off-screen removal
 
@@ -610,7 +609,7 @@ Speed: Tuned to be possible but challenging to hit.
 Score: Large enough (+500) to be meaningful, but balanced.
 
 Summary
-This Space Invaders project demonstrates the full development of key aspects of the game including obstacles, the player spaceship, lasers, and an above-requirement mystery ship feature. Throughout the process, each component was designed, tested, and refined using different techniques supported by online tutorials and official Pygame documentation. The obstacle system was built using a grid of block sprites, the spaceship was added with smooth movement, firing, and boundarys , and a laser system. Beyond the core requirements, a mystery ship was added with sound effects, randomised spawning, custom retro font , and background music to enhance gameplay and presentation. Together, these systems form a polished, functional game.#
+This Space Invaders project demonstrates the full development of key aspects of the game including obstacles, the player spaceship, lasers, and an above-requirement mystery ship feature. Throughout the process, each component was designed, tested, and refined using different techniques supported by online tutorials and official Pygame documentation. The obstacle system was built using a grid of block sprites, the spaceship was added with smooth movement, firing, and boundarys , and a laser system. Beyond the core requirements, a mystery ship was added with sound effects, randomised spawning, custom retro font , and background music to enhance gameplay and presentation. Together, these systems form a polished, functional game.
 
 Integration & Collaboration Summary
 Throughout the development of our Space Invaders project, we encountered several integration challenges that affected our workflow and final code structure. Most of these issues were related to technical limitations in GitHub, as well as file-path inconsistencies across devices.
@@ -642,7 +641,7 @@ Some assets needed resizing or reformatting to work consistently on both systems
 
 This required us to repeatedly adjust file paths, standardise folder names, and create fallback loaders to ensure the game ran reliably on both ends.
 
-To prevent further conflicts:
+To prevent further conflicts
 Due to limited time because of a last minute change of teams and to prevent further time constrains we created and adapted to make the following:
 
 A fully merged, working version of the game in a separate document which we then integrated into the main.
