@@ -35,4 +35,6 @@ LO2: Utilise problem-solving skills to develop a working software solution
 
 LO3: Collaborate effectively on a team project using version control tools
 
+---
+
 <p align="center"> <img src="https://github.com/user-attachments/assets/ed234965-e7b5-4e8d-bb12-d91d8a8214a5" alt="Final Space Invaders title screen" width="600"> </p>
