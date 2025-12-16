@@ -357,6 +357,7 @@ Reference 4 - NumPy Developers, 2024. NumPy Documentation. Available at: https:/
 # Holly Dickinson
 
 ## Obstacle Requirement
+
 Entry: Obstacle Development and Debugging
 Commit: Implement obstacle class with grid-based blocks
 
@@ -373,7 +374,8 @@ Row and column values to create a scalable size.
 
 Debugging improvements to ensure the obstacle is working and does not crash the game
 
-Initial Code — Early Obstacle Structure
+## Initial Code — Early Obstacle Structure
+
 The first version consisted of a basic Block class and Obstacle class. At this stage the system loaded, but several features were missing such as proper rendering, positioning logic, and collision-ready rects. This resulted in unreliable visuals and inconsistent obstacle behaviour.
 
 <img width="1552" height="596" alt="image" src="https://github.com/user-attachments/assets/df6925fe-92b8-4b77-8c20-41f2d7566127" />
@@ -387,7 +389,8 @@ BLOCK_COLOR – defines the colour of each block
 <img width="380" height="56" alt="image" src="https://github.com/user-attachments/assets/bbd896cb-c739-4a5c-a1da-d2d0844348e1" />
 These changes removed hard-coded magic numbers and made future editing far easier.
 
-Added pygame Import
+## Added pygame Import
+
 A simple but essential step: ensuring pygame was imported at the top of the file. Predominately using reference 3 to help support my actions
 
 This enabled surface creation, rect usage, and sprite functionality. Which I then checked within the Terminal.
@@ -396,7 +399,7 @@ This enabled surface creation, rect usage, and sprite functionality. Which I the
 Improved the Block Class
 The Block class was rewritten to become a proper Pygame sprite.
 
-Improvements included:
+## Improvements included:
 
 Creating a visible Pygame Surface Filling the surface with the selected block colour
 
@@ -412,10 +415,13 @@ The grid defines: Cells that should contain blocks (1) Cells that should remain 
 This allowed me to visually test the silhouette of the obstacle.
 
 <img width="314" height="223" alt="image" src="https://github.com/user-attachments/assets/e6ca70da-504f-4cca-84c4-392d5c29f86d" />
-6. Completed the Obstacle Class
+
+## Completed the Obstacle Class
+
 The final version of the obstacle used an improved loop structure: Replaced index-based loops with enumerate() for safer iteration Prevented index errors when rows were uneven Created blocks using CELL_SIZE for correct scaling Added each block to a shared sprite group for rendering & collisions. As a result the obstacle was system fully functional.
 
-Trial and Error Improvements
+## Trial and Error Improvements
+
 Once the main system worked, I performed some testing to refine the final look.
 
 Colour Testing:
@@ -438,7 +444,7 @@ Then back to 3
 Finally aligned spacing with CELL_SIZE
 This resulted in more consistent proportions.
 
-## How I Used the References
+## References
 When creating my obstacle system, I followed examples from online tutorials that demonstrated how Space Invaders obstacles are typically built using grids of blocks.
 
 Reference 1-> Code, C. (2025). Space Invaders Python Code Github - Search Videos. [online] Youtube.com. Available at: https://www.bing.com/videos/search?q=space+invaders+python+code+github&&view=detail&mid=5F769E8800F87FCE775F5F769E8800F87FCE775F&FORM=VAMGZC [Accessed 2 Jul. 2021].
@@ -468,7 +474,8 @@ Small amounts of Collision handling so lasers remove the mystery ship, trigger s
 
 Debugging and test notes to ensure movement is smooth, audio plays once per destruction, and no crashes occur.
 
-Spaceship Requirement (player)
+## Spaceship Requirement (player)
+
 Purpose:
 The purpose of this entry is to document the full development process of my player spaceship, The spaceship needed to move smoothly across the screen, fire lasers, and stay within the boundaries. This log outlines the design process, the improvements made throughout development, and the testing. Whilst their may be some links to the firing of lasers, the development of that will be within its own Wiki Section. General gameplay logic and design patterns were explored through online tutorials and documents (Reference 1; Reference 2)
 
@@ -511,8 +518,8 @@ Ensuring consistent and responsive movement at a fixed speed
 This allowed for movement similar to the original Space Invaders arcade game.
 
 
+## Added Laser Firing and Cooldown System
 
-Added Laser Firing and Cooldown System
 To replicate classic gameplay, the spaceship needed to fire projectiles upward.
 After creating a laser file I linked it back to my spaceship allowing it to shoot.
 Also incorporating a laser sound to go above and beyond my requirement.
@@ -520,8 +527,8 @@ Also incorporating a laser sound to go above and beyond my requirement.
 This system ensured lasers fired at a controlled rate while supporting simple audio integration.
 
 
+## Added Boundary Control and Reset Functionality
 
-Added Boundary Control and Reset Functionality
 To ensure stable and consistent gameplay, I introduced boundary's and a reset system were introduced. The boundary logic keeps the spaceship within the playable area, preventing it from moving past either edge. And the reset method was implemented to reposition the player at the start of each round and clear any active lasers. Together, these features created a functional space ship
 
 ## References
@@ -531,7 +538,8 @@ Reference 2-> Maranan, M. (2023). How to Create a Space Invaders Game in Python 
 
 Studio, E. (2022). The Monogram Font | dafont.com. [online] Dafont.com. Available at: https://www.dafont.com/the-monogram.font [Accessed 8 Dec. 2025].
 
-Laser Requirement
+## Laser Requirement
+
 Entry: Laser Development and Debugging
 Commit: Implement Laser sprite with movement and off-screen removal
 
@@ -549,7 +557,7 @@ Small, efficient Surface for minimal draw cost
 
 Integration with the spaceship's laser group for update and collision handling, Whilst collisions were not apart of my main requirement, to show that my obstacles worked I incorporated some collision code within my individual main.
 
-Designing the Appearance
+## Designing the Appearance
 Before adding any logic, I created a simple representation for the laser:
 A small, thin rectangle for a clean “beam” effect
 A fixed size, so multiple lasers could be on screen.
@@ -562,7 +570,7 @@ self.image.fill((255, 0, 0))
 I chose this size after testing it with ((10, 12)) which was thicker, not consistent with the original theme of space invaders.
 This approach allowed me to avoid image files and keep the laser lightweight, which is important since lasers can be fired frequently.
 
-Positioning and Movement
+## Positioning and Movement
 To make the laser fire naturally from the spaceship’s cannon, I positioned it using the ship’s rect.center, which keeps the beam aligned regardless of movement, screen size, or future sprite changes, Once positioned I added a speed class to move lasers in both directions.
 
 
@@ -581,7 +589,7 @@ Commit: Add autonomous mystery ship with audio, font, and background music
 Purpose
 This entry documents the implementation of a Mystery Ship for the Space Invaders project. This feature goes above and beyond the base requirement: in addition to implementing a traversing bonus enemy, I added an explosion sound effect, a looping background music track, and a custom retro font for on-screen score and UI, improving player feedback and overall polish. The objective was to increase engagement and demonstrate extra technical and design effort beyond the core assignment.
 
-Mysteryship - Beyond Requirement
+## Mysteryship - Beyond Requirement
 Entry: Mystery Ship Implementation and Polish
 Commit: Add autonomous mystery ship with audio, font, and background music
 
@@ -599,7 +607,8 @@ A custom font (monogram) for score readouts to increase a space invaders aesthet
 
 Integration notes on spawn frequency, scoring, and sound management.
 
-Implementation Summary
+## Implementation Summary
+
 Spawn & timing: Mystery ship appears sporadically using a timed USEREVENT (MYSTERYSHIP) set to a random interval (4–8s) to keep encounters unpredictable.
 
 Movement: The ship starts just off the right edge and moves left at a fixed speed until it leaves the left side of the screen.
@@ -610,7 +619,7 @@ Audio: Explosion sound plays when the ship is destroyed; background music plays 
 
 
 
-Above requirement
+## Above requirement
 While the base requirement was simply to implement core gameplay , the Mystery Ship adds a skill-based reward and several polish features:
 
 Audio feedback: Explosion sound and background music improves the game making it more enjoyable.
@@ -619,7 +628,7 @@ Visual identity: A custom font for score popups and elevates presentation.
 
 Gameplay depth: Improves replayability.
 
-Balancing & Tuning
+## Balancing & Tuning
 Spawn frequency: Randomized between 4–8 seconds to keep it rare and valuable.
 
 Speed: Tuned to be possible but challenging to hit.
