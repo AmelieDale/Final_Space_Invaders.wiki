@@ -173,17 +173,16 @@ Testing Performed:
 
 Used the following code to confirm that speed increases when alien count decreases. The image shows that speed is increasing as alien count decreases.
 
-py
-Copy code
+```py
 if alien_count < self.previous_alien_count:
-            base_speed_increase = 0.03
-            speed_increase = base_speed_increase * self.speed_multiplier
+    base_speed_increase = 0.03
+    speed_increase = base_speed_increase * self.speed_multiplier
 
-            self.alien_speed = min(self.alien_speed + speed_increase, self.max_alien_speed)
-            print('Speed:', self.alien_speed, 'Alien Count:', alien_count)
+    self.alien_speed = min(self.alien_speed + speed_increase, self.max_alien_speed)
+    print('Speed:', self.alien_speed, 'Alien Count:', alien_count)
 
-            if self.use_numpy:
-                self.create_alien_positions()    
+    if self.use_numpy:
+        self.create_alien_positions()
 
 ```
 
