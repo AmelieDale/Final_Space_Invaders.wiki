@@ -237,41 +237,20 @@ Testing Performed:
 * Raised and resolved Issue #6: Vertical distortion when aliens die in Medium and Hard
 * Raised and resolved Issue #7: Fleet does not move down on wall collision in Medium/Hard (NumPy movement enabled)
 * Visually confirmed that each level has a fleet in a coherent grid, and movement is expected.
+* Confirmed that each levels speed still increases when aliens are killed using the following code:
 
-Easy:
-
-
-
-Medium:
-
-
-
-Hard:
-
-
-
-Confirmed that each levels speed still increases when aliens are killed using the following code:
-
-py
-Copy code
-if alien_count < self.previous_alien_count:
-            base_speed_increase = 0.03
-            speed_increase = base_speed_increase * self.speed_multiplier
-
-            self.alien_speed = min(self.alien_speed + speed_increase, self.max_alien_speed)
-            print('Speed:', self.alien_speed, 'Alien Count:', alien_count)
-
-            if self.use_numpy:
-                self.create_alien_positions()
 Easy:
 
 <img width="299" height="254" alt="image" src="https://github.com/user-attachments/assets/4fab259c-eeb8-4cf0-8f7a-a6ff78f68a74" />
+
 Medium:
 
 <img width="295" height="305" alt="image" src="https://github.com/user-attachments/assets/ddf7e2d5-dd90-4c3f-8094-e16ffbf9b65d" />
+
 Hard:
 
 <img width="294" height="256" alt="image" src="https://github.com/user-attachments/assets/2d89f7ea-c1f7-4330-af33-27b423b989d2" />
+
 
 ## Entry 9: Custom Fonts and Start Screen Graphic Integration
 
