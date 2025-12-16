@@ -134,6 +134,16 @@ if event.type == ALIENLASER:
                 game.alien_shoot()
                 print("Shot time:", clock)
 <img width="209" height="275" alt="Screenshot 2025-12-11 130949" src="https://github.com/user-attachments/assets/67683736-c732-4df8-9061-323220fbe019" />
+
+
+Visually confirmed that each spawned laser appears at the correct location and maintains the expected velocity.
+
+
+
+if event.type == ALIENLASER:
+                game.alien_shoot()
+                print("Shot time:", clock)
+<img width="209" height="275" alt="Screenshot 2025-12-11 130949" src="https://github.com/user-attachments/assets/67683736-c732-4df8-9061-323220fbe019" />
 Visually confirmed that each spawned laser appears at the correct location and maintains the expected velocity.
 
 
