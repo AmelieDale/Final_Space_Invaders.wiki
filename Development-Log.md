@@ -133,20 +133,25 @@ Each entry has the following:
 if event.type == ALIENLASER:
                 game.alien_shoot()
                 print("Shot time:", clock)
+```
+
 <img width="209" height="275" alt="Screenshot 2025-12-11 130949" src="https://github.com/user-attachments/assets/67683736-c732-4df8-9061-323220fbe019" />
 
 
 Visually confirmed that each spawned laser appears at the correct location and maintains the expected velocity.
 
-
+```py
 
 if event.type == ALIENLASER:
                 game.alien_shoot()
                 print("Shot time:", clock)
+```
+
 <img width="209" height="275" alt="Screenshot 2025-12-11 130949" src="https://github.com/user-attachments/assets/67683736-c732-4df8-9061-323220fbe019" />
+
+
 Visually confirmed that each spawned laser appears at the correct location and maintains the expected velocity.
 
-```
 
 ## Entry 6
 Commit: Increase Aliens speed when killed
@@ -159,7 +164,6 @@ Contains:
 * Added code to kill a random alien when the spacebar is pressed to demonstrate for the individual requirement
 
 Testing Performed:
-
 * Visual confirmation of aliens being 'killed' at random when spacebar pressed
 
 Used the following code to confirm that speed increases when alien count decreases. The image shows that speed is increasing as alien count decreases.
@@ -175,6 +179,9 @@ if alien_count < self.previous_alien_count:
 
             if self.use_numpy:
                 self.create_alien_positions()    
+
+```
+
 <img width="301" height="306" alt="image" src="https://github.com/user-attachments/assets/556e512a-196a-4743-8f2e-f45f16cadd5e" />
 
 ## Entry 7: Start Menu System Implementation
@@ -194,13 +201,14 @@ Contains:
 * Prevented the main game from running while the menu is active by returning early in run() when self.show_menu is True
 
 Testing Performed:
+* Verified the menu renders correctly on launch, including title and three selectable options. Further testing occurred once difficulty levels has been established.
 
-Verified the menu renders correctly on launch, including title and three selectable options. Further testing occurred once difficulty levels has been established.
 
 <img width="600" height="600" alt="start_menu_screenshot" src="https://github.com/user-attachments/assets/dd91c841-b345-462a-9808-293b5c0ed7e1" />
 
 
 ## Entry 8: Difficulty Settings and Timer-Based Alien Firing
+
 Commit: Integrate start menu, difficulty selection, and NumPy alien updates
 
 Purpose: To configure game behaviour based on selected difficulty and connect this into the alien movement system and timed alien shooting mechanic. To implement this I used NumPy to generate alien patterns (NumPy Developers, 2024)
