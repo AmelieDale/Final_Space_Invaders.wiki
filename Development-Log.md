@@ -724,12 +724,28 @@ These live sessions allowed us to continue development smoothly despite GitHub i
 ---
 
 ## Conclusion
-Although technical challenges with GitHub syncing, asset path conflicts, and environment differences disrupted our original workflow, we successfully adapted by collaborating directly through real-time calls, in person meetings and working together to build a game and help each other.
-This ensured the final game was co-created, fully integrated, and functioning as intended.
+
+Although technical challenges such as GitHub synchronisation issues, asset path conflicts, and environment differences disrupted our original workflow, we successfully adapted by shifting to more direct collaboration methods, including real-time calls and in-person sessions.
+
+This experience highlighted the importance of communication, flexibility, and problem-solving in the development of Space Invaders. As a result, the final game was fully integrated, collaboratively developed, and functioned as intended, demonstrating our ability to overcome technical and organisational challenges commonly faced in real-world development projects.
 
 ---
 
 ## Self Evaluation
-During our final call we took the time to go through our project, ensuring we hit all criteria and tried to exceed some of them. We created an evaluation ready for our next programming and coding tasks we may get in our jobs or within University.
+During our final review session, we evaluated the project against the module requirements and our original design goals to ensure all criteria were met and, where possible, exceeded. This process helped identify both strengths and areas for improvement, particularly in planning and technical structure.
+Completing this evaluation has improved our ability to critically assess projects and has prepared us for future programming tasks in both academic and professional environments.
 
-<img width="994" height="493" alt="image" src="https://github.com/user-attachments/assets/3d3b7751-c806-4d04-93da-e6a019dcbeec" /> ```
+Below are the meeting notes we created during our final evaluation:
+
+Strengths:
+* Strong problem-solving skills, particularly when debugging gameplay systems such as collision detection and resolving asset-loading issues.
+* Noticeable improvement in planning, project structure, and documentation as the project progressed.
+* Effective use of organisational tools, including templates and checklists, to manage tasks and track progress.
+* Team working skills, supporting each other with frequent communication.
+
+Areas to Develop:
+* More detailed planning prior to implementation to reduce issues later in development.
+* Clearer separation between game logic and rendering code to improve maintainability.
+* Greater use of debugging tools such as logging and small test scripts to isolate issues more efficiently.
+
+Overall, the project demonstrated our ability to collaborate effectively and adapt when challenges arose. While we did carry out pre-planning to ensure we were aligned in our approach, the development process highlighted that more detailed planning and consideration at an earlier stage would have reduced later issues.
