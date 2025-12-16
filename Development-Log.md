@@ -148,7 +148,7 @@ Visually confirmed that each spawned laser appears at the correct location and m
 
 
 
-Entry 6
+## Entry 6
 Commit: Increase Aliens speed when killed
 
 Purpose: To implement the requirement that the alien formation becomes progressively faster as their numbers decrease. This introduces dynamic difficulty scaling, reflecting the original Space Invaders behaviour where the final few aliens move significantly faster than the full formation.
