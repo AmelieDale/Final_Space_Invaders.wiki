@@ -179,7 +179,9 @@ if alien_count < self.previous_alien_count:
             if self.use_numpy:
                 self.create_alien_positions()    
 <img width="301" height="306" alt="image" src="https://github.com/user-attachments/assets/556e512a-196a-4743-8f2e-f45f16cadd5e" />
-Entry 7: Start Menu System Implementation
+
+## Entry 7: Start Menu System Implementation
+
 Commit: Add Start Menu and NumPy powered difficulty modes
 
 Purpose: To introduce a functional start menu that appears before gameplay begins, allowing the player to choose a difficulty mode.
@@ -204,7 +206,9 @@ Testing Performed:
 Verified the menu renders correctly on launch, including title and three selectable options. Further testing occurred once difficulty levels has been established.
 
 <img width="600" height="600" alt="start_menu_screenshot" src="https://github.com/user-attachments/assets/dd91c841-b345-462a-9808-293b5c0ed7e1" />
-Entry 8: Difficulty Settings and Timer-Based Alien Firing
+
+
+## Entry 8: Difficulty Settings and Timer-Based Alien Firing
 Commit: Integrate start menu, difficulty selection, and NumPy alien updates
 
 Purpose: To configure game behaviour based on selected difficulty and connect this into the alien movement system and timed alien shooting mechanic. To implement this I used NumPy to generate alien patterns (NumPy Developers, 2024)
@@ -277,7 +281,9 @@ Medium:
 Hard:
 
 <img width="294" height="256" alt="image" src="https://github.com/user-attachments/assets/2d89f7ea-c1f7-4330-af33-27b423b989d2" />
-Entry 9: Custom Fonts and Start Screen Graphic Integration
+
+## Entry 9: Custom Fonts and Start Screen Graphic Integration
+
 Commit: Add Custom Fonts and start screen graphic
 
 Purpose: To enhance the presentation quality of the start menu by introducing custom typography and adding a visual graphic asset. This update supports a more polished and thematic introduction to the game, improving user experience before gameplay begins.
@@ -302,7 +308,7 @@ Visual confirmation of start screen displaying correctly:
 
 
 
-Entry 10: Final Integration
+## Entry 10: Final Integration
 Overview: Incorporated my requirement into the main game loop of the project.
 
 What I added:
@@ -315,7 +321,7 @@ Ensured compatibility with other requirements
 
 Tested the integrated build upon completion
 
-Summary
+## Summary
 In summary, the alien fleet now performs all behaviours listed in the requirement, as well as enhanced movement modes.
 
 The final implementation meets the requirement by providing:
@@ -336,7 +342,8 @@ Implementing a functional start menu
 
 Incorporating difficulty scaling using NumPy functions
 
-Reference list
+## Reference list
+
 Reference 1 -Code, C. (2021). clear code github spoace invaders - Search Videos. [online] Bing.com. Available at: https://www.bing.com/videos/search?q=clear+code+github+spoace+invaders&&view=detail&mid=5F769E8800F87FCE775F5F769E8800F87FCE775F&FORM=VRDGAR [Accessed 15 Nov. 2025].
 
 Reference 2 - Nguyen, F. (2024). retrotech - Search - dafont.com. [online] Dafont.com. Available at: https://www.dafont.com/search.php?q=retrotech [Accessed 20 Nov. 2025].
@@ -347,8 +354,9 @@ Reference 3 - FontSpace (2000) Invaders Font, designed by dustBUST. Available at
 Reference 4 - NumPy Developers, 2024. NumPy Documentation. Available at: https://numpy.org/doc/
 [Accessed 18 Nov. 2025].
 
-Holly Dickinson
-Obstacle Requirement
+# Holly Dickinson
+
+## Obstacle Requirement
 Entry: Obstacle Development and Debugging
 Commit: Implement obstacle class with grid-based blocks
 
@@ -430,7 +438,7 @@ Then back to 3
 Finally aligned spacing with CELL_SIZE
 This resulted in more consistent proportions.
 
-How I Used the References
+## How I Used the References
 When creating my obstacle system, I followed examples from online tutorials that demonstrated how Space Invaders obstacles are typically built using grids of blocks.
 
 Reference 1-> Code, C. (2025). Space Invaders Python Code Github - Search Videos. [online] Youtube.com. Available at: https://www.bing.com/videos/search?q=space+invaders+python+code+github&&view=detail&mid=5F769E8800F87FCE775F5F769E8800F87FCE775F&FORM=VAMGZC [Accessed 2 Jul. 2021].
@@ -439,7 +447,7 @@ Reference 2-> Maranan, M. (2023). How to Create a Space Invaders Game in Python 
 
 Reference 3-> Shinners, P. (n.d.). Pygame Tutorials - Import and Initialize — Pygame v2.0.0.dev25 Documentation. [online] www.pygame.org. Available at: https://www.pygame.org/docs/tut/ImportInit.html [Accessed 5 Dec. 2025].
 
-Spaceship Requirement
+## Spaceship Requirement
 Entry: Player Spaceship & Mystery Ship Integration
 Commit: Implement player movement and mystery ship with explosion sound
 
@@ -516,7 +524,7 @@ This system ensured lasers fired at a controlled rate while supporting simple au
 Added Boundary Control and Reset Functionality
 To ensure stable and consistent gameplay, I introduced boundary's and a reset system were introduced. The boundary logic keeps the spaceship within the playable area, preventing it from moving past either edge. And the reset method was implemented to reposition the player at the start of each round and clear any active lasers. Together, these features created a functional space ship
 
-References
+## References
 Reference 1-> Code, C. (2025). Space Invaders Python Code Github - Search Videos. [online] Youtube.com. Available at: https://www.bing.com/videos/search?q=space+invaders+python+code+github&&view=detail&mid=5F769E8800F87FCE775F5F769E8800F87FCE775F&FORM=VAMGZC [Accessed 2 Jul. 2021].
 
 Reference 2-> Maranan, M. (2023). How to Create a Space Invaders Game in Python - the Python Code. [online] Thepythoncode.com. Available at: https://thepythoncode.com/article/make-a-space-invader-game-in-python [Accessed 5 Dec. 2025].
@@ -559,14 +567,14 @@ To make the laser fire naturally from the spaceship’s cannon, I positioned it 
 
 
 
-Testing & Behaviour
+## Testing & Behaviour
 Verified upward-firing lasers (speed negative) travel toward the top of the screen and are removed when off-screen.
 
 Verified lasers correctly collide with enemy sprites and obstacles.
 
 Single-frame and rapid-fire tests ensure cooldowns and multiple lasers are handled by the sprite group without frame hitches.
 
-Mystery Ship — Development & Enhancements
+## Mystery Ship — Development & Enhancements
 Entry: Mystery Ship Implementation and Polish
 Commit: Add autonomous mystery ship with audio, font, and background music
 
@@ -618,13 +626,13 @@ Speed: Tuned to be possible but challenging to hit.
 
 Score: Large enough (+500) to be meaningful, but balanced.
 
-Summary
+# Summary
 This Space Invaders project demonstrates the full development of key aspects of the game including obstacles, the player spaceship, lasers, and an above-requirement mystery ship feature. Throughout the process, each component was designed, tested, and refined using different techniques supported by online tutorials and official Pygame documentation. The obstacle system was built using a grid of block sprites, the spaceship was added with smooth movement, firing, and boundarys , and a laser system. Beyond the core requirements, a mystery ship was added with sound effects, randomised spawning, custom retro font , and background music to enhance gameplay and presentation. Together, these systems form a polished, functional game.
 
-Integration & Collaboration Summary
+## Integration & Collaboration Summary
 Throughout the development of our Space Invaders project, we encountered several integration challenges that affected our workflow and final code structure. Most of these issues were related to technical limitations in GitHub, as well as file-path inconsistencies across devices.
 
-Technical Issues Encountered
+## Technical Issues Encountered
 1. GitHub Sync Failures
 During development, GitHub repeatedly experienced syncing issues, including:
 
@@ -651,7 +659,7 @@ Some assets needed resizing or reformatting to work consistently on both systems
 
 This required us to repeatedly adjust file paths, standardise folder names, and create fallback loaders to ensure the game ran reliably on both ends.
 
-To prevent further conflicts
+## To prevent further conflicts
 Due to limited time because of a last minute change of teams and to prevent further time constrains we created and adapted to make the following:
 
 A fully merged, working version of the game in a separate document which we then integrated into the main.
@@ -676,11 +684,11 @@ Verified that both machines were running the game identically
 <img width="759" height="193" alt="image" src="https://github.com/user-attachments/assets/178db092-62ee-4c94-ab35-1caa400cf5c0" /> <img width="183" height="567" alt="image" src="https://github.com/user-attachments/assets/8f9fb89f-c623-4d41-8774-b040e683a94a" />
 These live sessions allowed us to continue development smoothly despite GitHub issues and ensured both contributors had equal input into the final version of the game.
 
-Conclusion
+## Conclusion
 Although technical challenges with GitHub syncing, asset path conflicts, and environment differences disrupted our original workflow, we successfully adapted by collaborating directly through real-time calls, in person meetings and working together to build a game and help each other.
 This ensured the final game was co-created, fully integrated, and functioning as intended.
 
-Self Evaluation
+## Self Evaluation
 During our final call we took the time to go through our project, ensuring we hit all criteria and tried to exceed some of them. We created an evaluation ready for our next programming and coding tasks we may get in our jobs or within University.
 
 <img width="994" height="493" alt="image" src="https://github.com/user-attachments/assets/3d3b7751-c806-4d04-93da-e6a019dcbeec" /> ```
