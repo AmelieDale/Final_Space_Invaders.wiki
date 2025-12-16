@@ -12,12 +12,15 @@ By establishing these goals early and planning, we were able to prioritise tasks
 
 This planning phase helped ensure our project remained structured, achievable, and adaptable throughout development.
 
+---
+
 Please note that our development history is split across two repositories. The commit links in this wiki are to our original project repository, where most of the feature development and testing took place. During integration we experienced issues merging our branches, meaning the full commit history was unable to be stored in a single repository. 
 
 To resolve this, we created this repository to allow easy access to the final game, and each members game component. Whilst the commit history remains in the old repository, the wiki and issues have both been cloned to this repository.
 
 Link to old repository: [Holly-Amelie-Space-Invaders](https://github.com/[HollyDBNU/Holly-Amelie-Space-Invaders](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders))
 
+---
 
 # Amelie Dale
 
@@ -133,6 +136,7 @@ Each entry has the following:
 if event.type == ALIENLASER:
                 game.alien_shoot()
                 print("Shot time:", clock)
+
 ```
 
 <img width="209" height="275" alt="Screenshot 2025-12-11 130949" src="https://github.com/user-attachments/assets/67683736-c732-4df8-9061-323220fbe019" />
@@ -145,6 +149,7 @@ Visually confirmed that each spawned laser appears at the correct location and m
 if event.type == ALIENLASER:
                 game.alien_shoot()
                 print("Shot time:", clock)
+
 ```
 
 <img width="209" height="275" alt="Screenshot 2025-12-11 130949" src="https://github.com/user-attachments/assets/67683736-c732-4df8-9061-323220fbe019" />
