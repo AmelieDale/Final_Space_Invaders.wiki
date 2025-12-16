@@ -146,7 +146,7 @@ if event.type == ALIENLASER:
 <img width="209" height="275" alt="Screenshot 2025-12-11 130949" src="https://github.com/user-attachments/assets/67683736-c732-4df8-9061-323220fbe019" />
 Visually confirmed that each spawned laser appears at the correct location and maintains the expected velocity.
 
-
+```
 
 ## Entry 6
 Commit: Increase Aliens speed when killed
