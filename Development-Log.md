@@ -155,15 +155,12 @@ Purpose: To implement the requirement that the alien formation becomes progressi
 
 Contains:
 
-Logic in check_alien_speed_up() to increase alien_speed whenever the alien count decreases
-
-Added code to kill a random alien when the spacebar is pressed to demonstrate for the individual requirement
+* Logic in check_alien_speed_up() to increase alien_speed whenever the alien count decreases
+* Added code to kill a random alien when the spacebar is pressed to demonstrate for the individual requirement
 
 Testing Performed:
 
-Visual confirmation of aliens being 'killed' at random when spacebar pressed:
-
-
+* Visual confirmation of aliens being 'killed' at random when spacebar pressed
 
 Used the following code to confirm that speed increases when alien count decreases. The image shows that speed is increasing as alien count decreases.
 
@@ -188,21 +185,16 @@ Purpose: To introduce a functional start menu that appears before gameplay begin
 
 Contains:
 
-Added self.show_menu, self.buttons, and supporting variables to enable menu display and input handling
-
-Implemented draw_start_menu() to render:
-
-The Space Invaders title
-
-Easy / Medium / Hard buttons
-
-Instruction text
-
-Added logic to record button rectangles for click detection
-
-Prevented the main game from running while the menu is active by returning early in run() when self.show_menu is True
+* Added self.show_menu, self.buttons, and supporting variables to enable menu display and input handling
+* Implemented draw_start_menu() to render:
+* The Space Invaders title
+* Easy / Medium / Hard buttons
+* Instruction tex
+* Added logic to record button rectangles for click detection
+* Prevented the main game from running while the menu is active by returning early in run() when self.show_menu is True
 
 Testing Performed:
+
 Verified the menu renders correctly on launch, including title and three selectable options. Further testing occurred once difficulty levels has been established.
 
 <img width="600" height="600" alt="start_menu_screenshot" src="https://github.com/user-attachments/assets/dd91c841-b345-462a-9808-293b5c0ed7e1" />
@@ -214,38 +206,25 @@ Commit: Integrate start menu, difficulty selection, and NumPy alien updates
 Purpose: To configure game behaviour based on selected difficulty and connect this into the alien movement system and timed alien shooting mechanic. To implement this I used NumPy to generate alien patterns (NumPy Developers, 2024)
 
 Contains:
-
-Added set_difficulty(level) to configure:
-
-use_numpy toggle
-
-Vertical movement patterns for Medium and Hard(sine, sine+phase)
-
-speed_multiplier
-
-alien_timer_interval
-
-Automatic rebuilding of alien NumPy arrays through create_alien_positions() once difficulty is selected
+* Added set_difficulty(level) to configure:
+* use_numpy toggle
+* Vertical movement patterns for Medium and Hard(sine, sine+phase)
+* speed_multiplier
+* alien_timer_interval
+* Automatic rebuilding of alien NumPy arrays through create_alien_positions() once difficulty is selected
 
 Integrated timed alien firing using:
 
-ALIENLASER = pygame.USEREVENT + 1
-
-pygame.time.set_timer(ALIENLASER, self.alien_timer_interval)
-
-Ensured the main loop listens for ALIENLASER and triggers alien_shoot() accordingly
+* ALIENLASER = pygame.USEREVENT + 1
+* pygame.time.set_timer(ALIENLASER, self.alien_timer_interval)
+* Ensured the main loop listens for ALIENLASER and triggers alien_shoot() accordingly
 
 Testing Performed:
-
-Raised and resolved Issue #1: Menu buttons drawn but clicks do not register.
-
-Raised and resolved Issue #2: Aliens stop moving left/right when NumPy movement patterns are enabled
-
-Raised and resolved Issue #6: Vertical distortion when aliens die in Medium and Hard
-
-Raised and resolved Issue #7: Fleet does not move down on wall collision in Medium/Hard (NumPy movement enabled)
-
-Visually confirmed that each level has a fleet in a coherent grid, and movement is expected.
+* Raised and resolved Issue #1: Menu buttons drawn but clicks do not register.
+* Raised and resolved Issue #2: Aliens stop moving left/right when NumPy movement patterns are enabled
+* Raised and resolved Issue #6: Vertical distortion when aliens die in Medium and Hard
+* Raised and resolved Issue #7: Fleet does not move down on wall collision in Medium/Hard (NumPy movement enabled)
+* Visually confirmed that each level has a fleet in a coherent grid, and movement is expected.
 
 Easy:
 
