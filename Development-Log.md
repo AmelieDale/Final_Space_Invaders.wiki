@@ -260,57 +260,45 @@ Purpose: To enhance the presentation quality of the start menu by introducing cu
 
 Contains:
 
-Imported custom font files for the title text (Nguyen, 2024) and animated graphic element ((FontSpace, 2000).
-
-Updated draw_start_menu() to use the custom font
-
-Added a start screen graphic element beneath the title
-
-Used horizontal scrolling logic for the graphic using inv_x1, inv_x2, and inv_speed to create a continuous animated effect.
-
-Supported by using Reference 2.
+* Imported custom font files for the title text (Nguyen, 2024) and animated graphic element ((FontSpace, 2000).
+* Updated draw_start_menu() to use the custom font
+* Added a start screen graphic element beneath the title
+* Used horizontal scrolling logic for the graphic using inv_x1, inv_x2, and inv_speed to create a continuous animated effect.
+* Supported by using Reference 2.
 
 Testing Performed:
 
-Raised and Resolved Issue #4: Rotating invader banner stops mid-loop on start screen
+* Raised and Resolved Issue #4: Rotating invader banner stops mid-loop on start screen
 
 Visual confirmation of start screen displaying correctly:
 
-
+## Amelie Insert Here ##  
 
 ## Entry 10: Final Integration
+
 Overview: Incorporated my requirement into the main game loop of the project.
 
 What I added:
 
-Connected my classes to MAINGAME.py
-
-Integrated collision logic
-
-Ensured compatibility with other requirements
-
-Tested the integrated build upon completion
+* Connected my classes to MAINGAME.py
+* Integrated collision logic
+* Ensured compatibility with other requirements
+* Tested the integrated build upon completion
 
 ## Summary
+
 In summary, the alien fleet now performs all behaviours listed in the requirement, as well as enhanced movement modes.
 
 The final implementation meets the requirement by providing:
 
-A complete alien formation made up of three different types.
-
-Side-to-side movement with screen-edge detection
-
-Downward stepping behaviour
-
-Randomised alien firing at timed intervals
-
-Progressive speed increases as aliens are killed
-
-The final implementation also goes beyond the brief by:
-
-Implementing a functional start menu
-
-Incorporating difficulty scaling using NumPy functions
+* A complete alien formation made up of three different types.
+* Side-to-side movement with screen-edge detection
+* Downward stepping behaviour
+* Randomised alien firing at timed intervals
+* Progressive speed increases as aliens are killed
+* The final implementation also goes beyond the brief by:
+* Implementing a functional start menu
+* Incorporating difficulty scaling using NumPy functions
 
 ## Reference list
 
@@ -336,59 +324,71 @@ General techniques are demonstrated in online tutorials (Reference 1; Reference 
 
 Contains:
 
-An obstacle class that loops through a 2d grid
-
-A block class used to generate the obstacle
-
-Row and column values to create a scalable size.
-
-Debugging improvements to ensure the obstacle is working and does not crash the game
+* An obstacle class that loops through a 2d grid
+* A block class used to generate the obstacle
+* Row and column values to create a scalable size.
+* Debugging improvements to ensure the obstacle is working and does not crash the game
 
 ## Initial Code — Early Obstacle Structure
 
 The first version consisted of a basic Block class and Obstacle class. At this stage the system loaded, but several features were missing such as proper rendering, positioning logic, and collision-ready rects. This resulted in unreliable visuals and inconsistent obstacle behaviour.
 
+
 <img width="1552" height="596" alt="image" src="https://github.com/user-attachments/assets/df6925fe-92b8-4b77-8c20-41f2d7566127" />
-Added Constants for Scalability
+
+
+## Added Constants for Scalability
+
 I then introduced two constants to make the obstacle more reliable:
-
 CELL_SIZE – determines the width/height of each block
-
 BLOCK_COLOR – defines the colour of each block
 
+
 <img width="380" height="56" alt="image" src="https://github.com/user-attachments/assets/bbd896cb-c739-4a5c-a1da-d2d0844348e1" />
-These changes removed hard-coded magic numbers and made future editing far easier.
+
+
+These changes removed hard-coded magic numbers and made future editing far easier
+
 
 ## Added pygame Import
 
 A simple but essential step: ensuring pygame was imported at the top of the file. Predominately using reference 3 to help support my actions
-
 This enabled surface creation, rect usage, and sprite functionality. Which I then checked within the Terminal.
 
+
 <img width="876" height="193" alt="image" src="https://github.com/user-attachments/assets/b80e060c-ccdb-4c83-a148-9286b3a4facc" />
-Improved the Block Class
+
+
+## Improved the Block Class
 The Block class was rewritten to become a proper Pygame sprite.
 
-## Improvements included:
+Improvements included:
 
-Creating a visible Pygame Surface Filling the surface with the selected block colour
-
-Adding a rect for rendering and collision detection Removing placeholder code and replacing it with meaningful logic
-
-This allowed each block to display correctly and interact with lasers.
+* Creating a visible Pygame Surface Filling the surface with the selected block colour
+* Adding a rect for rendering and collision detection Removing placeholder code and replacing it with meaningful logic
+* This allowed each block to display correctly and interact with lasers.
 
 <img width="88" height="70" alt="image" src="https://github.com/user-attachments/assets/398e20fd-adb6-449a-bc44-63fa030856c8" />
-Designed the Obstacle Grid Shape
+
+## Designed the Obstacle Grid Shape:
+
 I replaced a partial early grid with a fully structured shape representing the classic Space Invaders shield.
 The grid defines: Cells that should contain blocks (1) Cells that should remain empty (0)
 
 This allowed me to visually test the silhouette of the obstacle.
 
+
 <img width="314" height="223" alt="image" src="https://github.com/user-attachments/assets/e6ca70da-504f-4cca-84c4-392d5c29f86d" />
+
 
 ## Completed the Obstacle Class
 
 The final version of the obstacle used an improved loop structure: Replaced index-based loops with enumerate() for safer iteration Prevented index errors when rows were uneven Created blocks using CELL_SIZE for correct scaling Added each block to a shared sprite group for rendering & collisions. As a result the obstacle was system fully functional.
+
+
+![obstacles](https://github.com/user-attachments/assets/0093ebc1-7ba5-426e-a139-ce5300048f9f)
+
+
 
 ## Trial and Error Improvements
 
@@ -432,17 +432,12 @@ The purpose of this entry is to document the full development journey of the pla
 
 Contains:
 
-A Spaceship class which moves and stays within the screen
-
-A MysteryShip that spawns, travels across the top of the screen, and can be destroyed
-
-Integration of sounds to load and play an explosion sound when the mystery ship is hit
-
-Spawn timing logic (intervals/randomised) for the mystery ship to ensure unpredictability
-
-Small amounts of Collision handling so lasers remove the mystery ship, trigger sound, and update score the rest of the collision requirement has been handled by Amelie due to our split of requirement 2
-
-Debugging and test notes to ensure movement is smooth, audio plays once per destruction, and no crashes occur.
+* A Spaceship class which moves and stays within the screen
+* A MysteryShip that spawns, travels across the top of the screen, and can be destroyed
+* Integration of sounds to load and play an explosion sound when the mystery ship is hit
+* Spawn timing logic (intervals/randomised) for the mystery ship to ensure unpredictability
+* Small amounts of Collision handling so lasers remove the mystery ship, trigger sound, and update score the rest of the collision requirement has been handled by Amelie due to our split of requirement 2
+* Debugging and test notes to ensure movement is smooth, audio plays once per destruction, and no crashes occur.
 
 ## Spaceship Requirement (player)
 
@@ -451,41 +446,38 @@ The purpose of this entry is to document the full development process of my play
 
 Contains:
 
-A Spaceship class that handles movement, firing, and positioning
+* A Spaceship class that handles movement, firing, and positioning
+* Boundary logic to keep the player on-screen
+* A laser sound effect triggered during firing, above requirement
+* Reset functionality to reposition the player between rounds
 
-Boundary logic to keep the player on-screen
+## Initial Spaceship Setup
 
-A laser sound effect triggered during firing, above requirement
-
-Reset functionality to reposition the player between rounds
-
-Initial Spaceship Setup
 The first stage of development involved creating the core spaceship sprite.
 
 Key steps included:
 
-Loading the spaceship image
-
-Creating a rect anchored at the bottom centre of the screen
-
-Introducing a speed variable for movement
-
-Preparing a laser sprite group for future firing behaviour
+* Loading the spaceship image
+* Creating a rect anchored at the bottom centre of the screen
+* Introducing a speed variable for movement
+* Preparing a laser sprite group for future firing behaviour
 
 This established the basic visual and positional foundation for the spaceship.
 
-Implemented Horizontal Movement
+## Implemented Horizontal Movement
+
 The next stage introduced player-controlled movement through keyboard input.
 
 Enhancements included:
 
-Using pygame.key.get_pressed() for smooth, continuous input
-
-Allowing left and right movement through arrow keys
-
-Ensuring consistent and responsive movement at a fixed speed
+* Using pygame.key.get_pressed() for smooth, continuous input
+* Allowing left and right movement through arrow keys
+* Ensuring consistent and responsive movement at a fixed speed
 
 This allowed for movement similar to the original Space Invaders arcade game.
+
+
+![left and right](https://github.com/user-attachments/assets/12b5a7ec-0d35-4b64-adbb-a13a5958a1e0)
 
 
 ## Added Laser Firing and Cooldown System
@@ -497,11 +489,15 @@ Also incorporating a laser sound to go above and beyond my requirement.
 This system ensured lasers fired at a controlled rate while supporting simple audio integration.
 
 
+![shoot](https://github.com/user-attachments/assets/6b202b75-3c66-4da1-ad2c-60340b554818)
+
+
 ## Added Boundary Control and Reset Functionality
 
 To ensure stable and consistent gameplay, I introduced boundary's and a reset system were introduced. The boundary logic keeps the spaceship within the playable area, preventing it from moving past either edge. And the reset method was implemented to reposition the player at the start of each round and clear any active lasers. Together, these features created a functional space ship
 
 ## References
+
 Reference 1-> Code, C. (2025). Space Invaders Python Code Github - Search Videos. [online] Youtube.com. Available at: https://www.bing.com/videos/search?q=space+invaders+python+code+github&&view=detail&mid=5F769E8800F87FCE775F5F769E8800F87FCE775F&FORM=VAMGZC [Accessed 2 Jul. 2021].
 
 Reference 2-> Maranan, M. (2023). How to Create a Space Invaders Game in Python - the Python Code. [online] Thepythoncode.com. Available at: https://thepythoncode.com/article/make-a-space-invader-game-in-python [Accessed 5 Dec. 2025].
@@ -517,13 +513,11 @@ Purpose:
 The Laser provides the player projectiles used to interact with enemies and obstacles. Each laser is a small Pygame sprite that moves vertically, is managed by a sprite group for updates and collisions, and is removed when it leaves the play area.
 This page summarises the design choices, implementation details, and testing performed to ensure reliable firing. References 1 and reference 2 were used to support this creation.
 
-Contains
+Contains:
 
-A Laser sprite class
-
-0ff-screen removal (top and bottom)
-
-Small, efficient Surface for minimal draw cost
+* A Laser sprite class
+* 0ff-screen removal (top and bottom)
+* Small, efficient Surface for minimal draw cost
 
 Integration with the spaceship's laser group for update and collision handling, Whilst collisions were not apart of my main requirement, to show that my obstacles worked I incorporated some collision code within my individual main.
 
@@ -544,22 +538,25 @@ This approach allowed me to avoid image files and keep the laser lightweight, wh
 To make the laser fire naturally from the spaceship’s cannon, I positioned it using the ship’s rect.center, which keeps the beam aligned regardless of movement, screen size, or future sprite changes, Once positioned I added a speed class to move lasers in both directions.
 
 
+![lasers](https://github.com/user-attachments/assets/315e56b8-6d13-4ac7-aca5-d4184c68e5cd)
+
 
 ## Testing & Behaviour
-Verified upward-firing lasers (speed negative) travel toward the top of the screen and are removed when off-screen.
 
-Verified lasers correctly collide with enemy sprites and obstacles.
-
-Single-frame and rapid-fire tests ensure cooldowns and multiple lasers are handled by the sprite group without frame hitches.
+* Verified upward-firing lasers (speed negative) travel toward the top of the screen and are removed when off-screen.
+* Verified lasers correctly collide with enemy sprites and obstacles.
+* Single-frame and rapid-fire tests ensure cooldowns and multiple lasers are handled by the sprite group without frame hitches.
 
 ## Mystery Ship — Development & Enhancements
+
 Entry: Mystery Ship Implementation and Polish
 Commit: Add autonomous mystery ship with audio, font, and background music
 
-Purpose
+Purpose:
 This entry documents the implementation of a Mystery Ship for the Space Invaders project. This feature goes above and beyond the base requirement: in addition to implementing a traversing bonus enemy, I added an explosion sound effect, a looping background music track, and a custom retro font for on-screen score and UI, improving player feedback and overall polish. The objective was to increase engagement and demonstrate extra technical and design effort beyond the core assignment.
 
 ## Mysteryship - Beyond Requirement
+
 Entry: Mystery Ship Implementation and Polish
 Commit: Add autonomous mystery ship with audio, font, and background music
 
@@ -567,100 +564,85 @@ Purpose: This entry documents the implementation of a Mystery Ship for the Space
 
 Contains:
 
-A MysteryShip sprite that goes along the top of the screen and is removed when off-screen or hit.
+* A MysteryShip sprite that goes along the top of the screen and is removed when off-screen or hit.
+* Explosion sound effect on destruction via pygame.mixer.Sound()
+* Persistent background music using pygame.mixer.music to create atmosphere.
+* A custom font (monogram) for score readouts to increase a space invaders aesthetic.
+* Integration notes on spawn frequency, scoring, and sound management.
 
-Explosion sound effect on destruction via pygame.mixer.Sound()
 
-Persistent background music using pygame.mixer.music to create atmosphere.
+![Mysteryship](https://github.com/user-attachments/assets/a5c68404-0801-42c4-91d1-a48ea75d8778)
 
-A custom font (monogram) for score readouts to increase a space invaders aesthetic.
-
-Integration notes on spawn frequency, scoring, and sound management.
 
 ## Implementation Summary
 
-Spawn & timing: Mystery ship appears sporadically using a timed USEREVENT (MYSTERYSHIP) set to a random interval (4–8s) to keep encounters unpredictable.
-
-Movement: The ship starts just off the right edge and moves left at a fixed speed until it leaves the left side of the screen.
-
-Scoring: On hit, the player receives a score bonus (e.g., +500) and a short popup can display the awarded points in a custom font.
-
-Audio: Explosion sound plays when the ship is destroyed; background music plays on loop to enhance the game mood.
-
-
+* Spawn & timing: Mystery ship appears sporadically using a timed USEREVENT (MYSTERYSHIP) set to a random interval (4–8s) to keep encounters unpredictable.
+* Movement: The ship starts just off the right edge and moves left at a fixed speed until it leaves the left side of the screen.
+* Scoring: On hit, the player receives a score bonus (e.g., +500) and a short popup can display the awarded points in a custom font.
+* Audio: Explosion sound plays when the ship is destroyed; background music plays on loop to enhance the game mood.
 
 ## Above requirement
+
 While the base requirement was simply to implement core gameplay , the Mystery Ship adds a skill-based reward and several polish features:
 
-Audio feedback: Explosion sound and background music improves the game making it more enjoyable.
-
-Visual identity: A custom font for score popups and elevates presentation.
-
-Gameplay depth: Improves replayability.
+* Audio feedback: Explosion sound and background music improves the game making it more enjoyable.
+* Visual identity: A custom font for score popups and elevates presentation.
+* Gameplay depth: Improves replayability.
 
 ## Balancing & Tuning
-Spawn frequency: Randomized between 4–8 seconds to keep it rare and valuable.
 
-Speed: Tuned to be possible but challenging to hit.
-
-Score: Large enough (+500) to be meaningful, but balanced.
+* Spawn frequency: Randomized between 4–8 seconds to keep it rare and valuable.
+* Speed: Tuned to be possible but challenging to hit.
+* Score: Large enough (+500) to be meaningful, but balanced.
 
 # Summary
+
 This Space Invaders project demonstrates the full development of key aspects of the game including obstacles, the player spaceship, lasers, and an above-requirement mystery ship feature. Throughout the process, each component was designed, tested, and refined using different techniques supported by online tutorials and official Pygame documentation. The obstacle system was built using a grid of block sprites, the spaceship was added with smooth movement, firing, and boundarys , and a laser system. Beyond the core requirements, a mystery ship was added with sound effects, randomised spawning, custom retro font , and background music to enhance gameplay and presentation. Together, these systems form a polished, functional game.
 
 ## Integration & Collaboration Summary
 Throughout the development of our Space Invaders project, we encountered several integration challenges that affected our workflow and final code structure. Most of these issues were related to technical limitations in GitHub, as well as file-path inconsistencies across devices.
 
 ## Technical Issues Encountered
+
 1. GitHub Sync Failures
 During development, GitHub repeatedly experienced syncing issues, including:
 
-Files appearing updated locally but not pushing correctly
-
-Merge conflicts occurring even when no conflicting changes existed
-
-The repository temporarily breaking and refusing to accept commits
-
-GitHub Desktop occasionally losing connection with the remote branch
+* Files appearing updated locally but not pushing correctly
+* Merge conflicts occurring even when no conflicting changes existed
+* The repository temporarily breaking and refusing to accept commits
+* GitHub Desktop occasionally losing connection with the remote branch
 
 These problems slowed down integration and prevented us from keeping a single, clean shared codebase during some stages of development.
 
 2. File Path & Asset Directory Changes
 Another major issue involved asset paths and inconsistent directory structures:
 
-Image and sound files were stored in different folders on each contributor’s machine
-
-Pygame asset paths broke after each pull due to mismatched directory names
-
-File sizes and naming conventions (e.g., uppercase/lowercase PNG names) caused loading failures
-
-Some assets needed resizing or reformatting to work consistently on both systems
+* Image and sound files were stored in different folders on each contributor’s machine
+* Pygame asset paths broke after each pull due to mismatched directory names
+* File sizes and naming conventions (e.g., uppercase/lowercase PNG names) caused loading failures
+* Some assets needed resizing or reformatting to work consistently on both systems
 
 This required us to repeatedly adjust file paths, standardise folder names, and create fallback loaders to ensure the game ran reliably on both ends.
 
 ## To prevent further conflicts
 Due to limited time because of a last minute change of teams and to prevent further time constrains we created and adapted to make the following:
 
-A fully merged, working version of the game in a separate document which we then integrated into the main.
-
-A clean file path structure ensuring it is consistent.
-
-A stable main file where all final adjustments were applied
-
-This acted as the support when GitHub syncing became unreliable.
-
-Live Collaboration Sessions
+* A fully merged, working version of the game in a separate document which we then integrated into the main.
+* A clean file path structure ensuring it is consistent.
+* A stable main file where all final adjustments were applied
+* This acted as the support when GitHub syncing became unreliable.
+* Live Collaboration Sessions
 
 To ensure we still collaborated actively, we worked together on calls where we:
-Debugged code in real time
 
-Adjusted logic and gameplay elements together
-
-Finalised sprite behaviour, shooting mechanics, spacing, and animations
-
-Verified that both machines were running the game identically
+* Debugged code in real time
+* Adjusted logic and gameplay elements together
+* Finalised sprite behaviour, shooting mechanics, spacing, and animations
+* Verified that both machines were running the game identically
 
 <img width="759" height="193" alt="image" src="https://github.com/user-attachments/assets/178db092-62ee-4c94-ab35-1caa400cf5c0" /> <img width="183" height="567" alt="image" src="https://github.com/user-attachments/assets/8f9fb89f-c623-4d41-8774-b040e683a94a" />
+
+
 These live sessions allowed us to continue development smoothly despite GitHub issues and ensured both contributors had equal input into the final version of the game.
 
 ## Conclusion
