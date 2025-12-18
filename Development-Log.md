@@ -339,6 +339,13 @@ Reference 4 - NumPy Developers, 2024. NumPy Documentation. Available at: https:/
 
 ---
 
+## Introduction
+
+This document describes the development of the main gameplay systems for my requirements of our  Space Invaders project, including the player spaceship, laser movements and shooting , defensive obstacles, and an extended mystery ship feature. Each section explains how these systems were designed, implemented, and refined through testing and debugging. In addition to meeting the core requirements, several features go beyond the specification—such as sound effects, background music, and custom fonts—to enhance gameplay and presentation. Online tutorials supported general design ideas, while the official Pygame documentation guided the technical implementation as references throughout my WIKI.
+
+---
+
+
 ## Obstacle Requirement
 
 Entry: Obstacle Development and Debugging
