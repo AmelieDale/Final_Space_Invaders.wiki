@@ -662,6 +662,25 @@ While the base requirement was simply to implement core gameplay , the Mystery S
 
 ---
 
+## Alien
+
+While aliens were not part of my original requirements, I incorporated a single line of logic to demonstrate that the obstacle system functions correctly. This line allows obstacles to react to and be destroyed by the laser, providing clear evidence that the interaction and breakage mechanics are working as intended.
+
+A relevant excerpt of the code is shown below. Additional related logic can be found in the main loop within my branch (holly).
+
+
+<img width="669" height="126" alt="image" src="https://github.com/user-attachments/assets/ffe6477b-ca32-45fb-8c47-1a413038b3b3" />
+
+
+<img width="940" height="646" alt="image" src="https://github.com/user-attachments/assets/ae60bcbf-f8bc-4bed-b492-a9b85b0ca809" />
+
+
+<img width="801" height="289" alt="image" src="https://github.com/user-attachments/assets/63e5c9f2-bbef-44fb-82cb-cf0345173912" />
+
+
+<img width="940" height="269" alt="image" src="https://github.com/user-attachments/assets/76b5a0b6-31db-4b21-8d13-4804e46c69ae" />
+
+
 # Summary
 
 This Space Invaders project demonstrates the full development of key aspects of the game including obstacles, the player spaceship, lasers, and an above-requirement mystery ship feature. Throughout the process, each component was designed, tested, and refined using different techniques supported by online tutorials and official Pygame documentation. The obstacle system was built using a grid of block sprites, the spaceship was added with smooth movement, firing, and boundarys , and a laser system. Beyond the core requirements, a mystery ship was added with sound effects, randomised spawning, custom retro font , and background music to enhance gameplay and presentation. Together, these systems form a polished, functional game.
