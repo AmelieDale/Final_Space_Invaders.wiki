@@ -615,16 +615,6 @@ To make the laser fire naturally from the spaceship’s cannon, I positioned it 
 
 ---
 
-## Mystery Ship — Development & Enhancements
-
-Entry: Mystery Ship Implementation and Polish
-Commit: Add autonomous mystery ship with audio, font, and background music
-
-Purpose:
-This entry documents the implementation of a Mystery Ship for the Space Invaders project. This feature goes above and beyond the base requirement: in addition to implementing a traversing bonus enemy, I added an explosion sound effect, a looping background music track, and a custom retro font for on-screen score and UI, improving player feedback and overall polish. The objective was to increase engagement and demonstrate extra technical and design effort beyond the core assignment.
-
----
-
 ## Mysteryship - Beyond Requirement
 
 Entry: Mystery Ship Implementation and Polish
