@@ -341,7 +341,7 @@ Reference 4 - NumPy Developers, 2024. NumPy Documentation. Available at: https:/
 
 ## Introduction
 
-This document describes the development of the main gameplay systems for my requirements of our  Space Invaders project, including the player spaceship, laser movements and shooting , defensive obstacles, and an extended mystery ship feature. Each section explains how these systems were designed, implemented, and refined through testing and debugging. In addition to meeting the core requirements, several features go beyond the specification—such as sound effects, background music, and custom fonts—to enhance gameplay and presentation. Online tutorials supported general design ideas, while the official Pygame documentation guided the technical implementation as references throughout my WIKI.
+This document describes the development of the main gameplay systems for my requirements of our  Space Invaders project, including the player spaceship, laser movements and shooting , defensive obstacles, and an extended mystery ship feature. Each section explains how these systems were designed, implemented, and refined through testing and debugging. In addition to meeting the core requirements, several features go beyond the specification such as sound effects, background music, and custom fonts to enhance gameplay and presentation. Online tutorials supported general design ideas, while the official Pygame documentation guided the technical implementation as references throughout my WIKI.
 
 ---
 
@@ -363,7 +363,7 @@ Contains:
 
 ---
 
-## Initial Code — Early Obstacle Structure
+## Initial Code - Early Obstacle Structure
 
 The first version consisted of a basic Block class and Obstacle class. At this stage the system loaded, but several features were missing such as proper rendering, positioning logic, and collision-ready rects. This resulted in unreliable visuals and inconsistent obstacle behaviour.
 
@@ -376,8 +376,8 @@ The first version consisted of a basic Block class and Obstacle class. At this s
 ## Added Constants for Scalability
 
 I then introduced two constants to make the obstacle more reliable:
-CELL_SIZE – determines the width/height of each block
-BLOCK_COLOR – defines the colour of each block
+CELL_SIZE - determines the width/height of each block
+BLOCK_COLOR - defines the colour of each block
 
 
 <img width="380" height="56" alt="image" src="https://github.com/user-attachments/assets/bbd896cb-c739-4a5c-a1da-d2d0844348e1" />
