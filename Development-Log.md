@@ -338,18 +338,17 @@ Reference 4 - NumPy Developers, 2024. NumPy Documentation. Available at: https:/
 
 ## Introduction
 
-This document describes the development of the main gameplay systems for my requirements of our  Space Invaders project, including the player spaceship, laser movements and shooting , defensive obstacles, and an extended mystery ship feature. Each section explains how these systems were designed, implemented, and refined through testing and debugging. In addition to meeting the core requirements, several features go beyond the specification such as sound effects, background music, and custom fonts to enhance gameplay and presentation. Online tutorials supported general design ideas, while the official Pygame documentation guided the technical implementation as references throughout my WIKI.
+This document describes the development of the main gameplay systems for my requirements of our  Space Invaders project, including the player spaceship, laser movements and shooting , defensive obstacles, and an extended mystery ship feature. Each section explains how these systems were designed, implemented, and refined through testing and debugging. In addition to meeting the core requirements, several features go beyond the specification such as sound effects, background music, and custom fonts to enhance gameplay and presentation. Online tutorials supported general design ideas, while the official Pygame documentation guided the technical implementation as referenced throughout my WIKI.
 
 ---
 
 
 ## Obstacle Requirement
 
-Entry: Obstacle Development and Debugging
-Commit: Implement obstacle class with grid-based blocks
+Entry: Obstacle Development and Debugging Commit: Implement obstacle class with grid-based blocks
 
-Purpose: The purpose of this entry is to document the full development journey of my obstacle system for the Space Invaders project. The obstacle is constructed using a grid of small block sprites, and must render correctly, scale properly, and interact with gameplay elements such as lasers. This log explains the original issues, the improvements I made step-by-step, and the testing carried out to refine the final design.
-General techniques are demonstrated in online tutorials (Reference 1; Reference 2), while the Pygame-specific implementation details—such as creating Surfaces and rects—were guided by the official Pygame documentation (Reference 3).
+Purpose: The purpose of this entry is to document the full development journey of my obstacle system for the Space Invaders project. The obstacle is constructed using a grid of small block sprites, and must render correctly, scale properly, and interact with gameplay elements such as lasers. This log explains the original issues, the improvements I made step-by-step, and the testing carried out to refine the final design. General techniques are demonstrated in online tutorials (Reference 1; Reference 2), while the Pygame-specific implementation details, such as creating Surfaces and Rects, were guided by the official Pygame documentation (Reference 3).
+
 
 Contains:
 
@@ -380,21 +379,22 @@ BLOCK_COLOR - defines the colour of each block
 <img width="380" height="56" alt="image" src="https://github.com/user-attachments/assets/bbd896cb-c739-4a5c-a1da-d2d0844348e1" />
 
 
-These changes removed hard-coded magic numbers and made future editing far easier
+These changes removed hard coded magic numbers and made future editing far easier
 
 ---
 
 ## Added pygame Import
 
-A simple but essential step: ensuring pygame was imported at the top of the file. Predominately using reference 3 to help support my actions
-This enabled surface creation, rect usage, and sprite functionality. Which I then checked within the Terminal.
+I ensured pygame was imported at the top of the file. Predominately using reference 3 to help support my actions This enabled surface creation, rect usage, and sprite functionality, which I then checked within the Terminal.
 
 
 <img width="876" height="193" alt="image" src="https://github.com/user-attachments/assets/b80e060c-ccdb-4c83-a148-9286b3a4facc" />
 
+
 ---
 
 ## Improved the Block Class
+
 The Block class was rewritten to become a proper Pygame sprite.
 
 Improvements included:
@@ -409,10 +409,9 @@ Improvements included:
 
 ## Designed the Obstacle Grid Shape:
 
-I replaced a partial early grid with a fully structured shape representing the classic Space Invaders shield.
-The grid defines: Cells that should contain blocks (1) Cells that should remain empty (0)
+I replaced the partial early grid with a fully structured shape representing the classic Space Invaders shield. The grid defines: Cells that should contain blocks (1) Cells that should remain empty (0).
 
-This allowed me to visually test the silhouette of the obstacle.
+This allowed me to visually test the silhouette of the obstacle, allowing for more customisation.
 
 
 <img width="314" height="223" alt="image" src="https://github.com/user-attachments/assets/e6ca70da-504f-4cca-84c4-392d5c29f86d" />
@@ -422,7 +421,7 @@ This allowed me to visually test the silhouette of the obstacle.
 
 ## Completed the Obstacle Class
 
-The final version of the obstacle used an improved loop structure: Replaced index-based loops with enumerate() for safer iteration Prevented index errors when rows were uneven Created blocks using CELL_SIZE for correct scaling Added each block to a shared sprite group for rendering & collisions. As a result the obstacle was system fully functional.
+The final version of the obstacle used an improved loop structure by replacing the index-based loops with enumerate () for safer iteration. This led to less index errors when rows were uneven and as a result created blocks using CELL_SIZE for correct scaling. I then added each block to a shared sprite group for rendering & collisions. As a result, the obstacle was system fully functional.
 
 
 ![obstacles](https://github.com/user-attachments/assets/0093ebc1-7ba5-426e-a139-ce5300048f9f)
@@ -472,7 +471,7 @@ Entry: Player Spaceship & Mystery Ship Integration
 Commit: Implement player movement and mystery ship with explosion sound
 
 Purpose:
-The purpose of this entry is to document the full development journey of the player spaceship and mystery ship systems for the Space Invaders project. The player spaceship must move, remain within the screen edge and must shoot. In addition to meeting the core project requirements, I also implemented a mystery ship feature that travels across the top of the and plays an explosion sound when destroyed. This mystery ship was not part of the original specification, but was developed as an above and beyond extension to enhance the gameplay
+The player spaceship must move, remain within the screen and must shoot. In addition to meeting the core project requirements, I also implemented a mystery ship feature that travels across the top of the and plays an explosion sound when destroyed. This mystery ship was not part of the original specification but was developed as an above and beyond extension to enhance the gameplay.
 
 Contains:
 
@@ -534,9 +533,7 @@ This allowed for movement similar to the original Space Invaders arcade game.
 
 ## Added Laser Firing and Cooldown System
 
-To replicate classic gameplay, the spaceship needed to fire projectiles upward.
-After creating a laser file I linked it back to my spaceship allowing it to shoot.
-Also incorporating a laser sound to go above and beyond my requirement.
+To replicate classic gameplay, the spaceship needed to fire projectiles upward. After creating a laser file I linked it back to my spaceship allowing it to shoot. Also incorporating a laser sound to go above and beyond my requirement.
 
 This system ensured lasers fired at a controlled rate while supporting simple audio integration.
 
@@ -548,7 +545,8 @@ This system ensured lasers fired at a controlled rate while supporting simple au
 
 ## Added Boundary Control and Reset Functionality
 
-To ensure stable and consistent gameplay, I introduced boundary's and a reset system were introduced. The boundary logic keeps the spaceship within the playable area, preventing it from moving past either edge. And the reset method was implemented to reposition the player at the start of each round and clear any active lasers. Together, these features created a functional space ship
+To ensure stable and consistent gameplay, I introduced boundaries and a reset system. The boundary logic keeps the spaceship within the playable area, preventing it from moving past either edge. The reset method was implemented to reposition the player at the start of each round and clear any active lasers. Together, these features created a functional spaceship.
+
 
 ---
 
@@ -558,7 +556,7 @@ Reference 1-> Code, C. (2025). Space Invaders Python Code Github - Search Videos
 
 Reference 2-> Maranan, M. (2023). How to Create a Space Invaders Game in Python - the Python Code. [online] Thepythoncode.com. Available at: https://thepythoncode.com/article/make-a-space-invader-game-in-python [Accessed 5 Dec. 2025].
 
-Studio, E. (2022). The Monogram Font | dafont.com. [online] Dafont.com. Available at: https://www.dafont.com/the-monogram.font [Accessed 8 Dec. 2025].
+Reference 3-> Studio, E. (2022). The Monogram Font | dafont.com. [online] Dafont.com. Available at: https://www.dafont.com/the-monogram.font [Accessed 8 Dec. 2025].
 
 ---
 
@@ -568,8 +566,7 @@ Entry: Laser Development and Debugging
 Commit: Implement Laser sprite with movement and off-screen removal
 
 Purpose:
-The Laser provides the player projectiles used to interact with enemies and obstacles. Each laser is a small Pygame sprite that moves vertically, is managed by a sprite group for updates and collisions, and is removed when it leaves the play area.
-This page summarises the design choices, implementation details, and testing performed to ensure reliable firing. References 1 and reference 2 were used to support this creation.
+The Laser provides the player projectiles used to interact with enemies and obstacles. Each laser is a small Pygame sprite that moves vertically, is managed by a sprite group for updates and collisions and is removed when it leaves the play area. This page summarises the design choices, implementation details, and testing performed to ensure reliable firing. References 1 and reference 2 were used to support this creation.
 
 Contains:
 
@@ -582,14 +579,16 @@ Integration with the spaceship's laser group for update and collision handling, 
 ---
 
 ## Designing the Appearance
+
 Before adding any logic, I created a simple representation for the laser:
-A small, thin rectangle for a clean “beam” effect
-A fixed size, so multiple lasers could be on screen.
-A bright red colour to contrast against the green obstacles and dark background.
+
+* A small, thin rectangle for a clean “beam” effect
+* A fixed size, so multiple lasers could be on screen.
+* A bright red colour to contrast against the green obstacles and dark background.
 
 This was done with a basic Pygame Surface:
-self.image = pygame.Surface((2, 12))
-self.image.fill((255, 0, 0))
+* self.image = pygame.Surface((2, 12))
+* self.image.fill((255, 0, 0))
 
 I chose this size after testing it with ((10, 12)) which was thicker, not consistent with the original theme of space invaders.
 This approach allowed me to avoid image files and keep the laser lightweight, which is important since lasers can be fired frequently.
@@ -612,7 +611,7 @@ To make the laser fire naturally from the spaceship’s cannon, I positioned it 
 
 ---
 
-## Mysteryship - Beyond Requirement
+## Mystery ship - Beyond Requirement
 
 Entry: Mystery Ship Implementation and Polish
 Commit: Add autonomous mystery ship with audio, font, and background music
