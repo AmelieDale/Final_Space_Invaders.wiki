@@ -26,7 +26,7 @@ Link to old repository: [Holly-Amelie-Space-Invaders](https://github.com/[HollyD
 
 ---
 
-This section of the development log documents the full process of fulfilling the following requirement:
+This section of the development log documents the full process of creating the following requirement:
 
 **Requirement: The full invaders array should include the three types of aliens. These should move**
 **from side to side, and fire at the player at random. Their speed of movement should increase as the**
@@ -44,7 +44,7 @@ Each entry has the following:
 
 **Commit:** [Initial Project Setup](274ab7772c40f0fc4d343b570348b52f01eb8df5)
 
-**Purpose:** Creating a base PyGame window onto which we can build our space invaders game as well as a main loop that the rest of the mechanics can be built on.(Code, 2021)
+**Purpose:** Creating a base PyGame window onto which we can build our space invaders game as well as a main loop that the rest of the requirement can be built on.(Code, 2021)
 
 **Contains:**
 - PyGame Initialisation
@@ -53,26 +53,26 @@ Each entry has the following:
 - A placeholder Game class ready for future features
 
 **Testing Performed:**
-- Window opens and closes without crashing. Tested by simply running the code and closing the window
+- Window opens and closes without crashing. Tested by simply running the code and closing the window.
 ![Window open close](https://github.com/user-attachments/assets/a4c73803-7710-44be-b76d-6b4d60f1ecae)
 
-- Verified to be running at 60 FPS. This was done by adding in a line of code reading: print(clock.get_fps())
+- Verified to be running at 60 FPS. This was tested by adding in a line of code reading: `print(clock.get_fps())`
 <img width="1432" height="943" alt="FPS" src="https://github.com/user-attachments/assets/698a70ff-6c18-4239-bdb5-35bfc09faacd" />
 
 
 ---
 
-## Entry 2: Alien Class Creation and Basic Rendering Integration
+## Entry 2: Alien Class Creation and Basic Rendering of a singular alien
 
 **Commit:** [Add Alien Class and integrate basic alien rendering into game loop](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/02a831d0059caed7f5c13cefeb4fa35b9789ad8f)
 
-**Purpose:** Introducing the first invader into the game. This stage establishes the foundation for the full alien array by creating an Alien class, organising sprite assets, and confirming that aliens can be instantiated and rendered correctly within the main game loop. (Code, 21)
+**Purpose:** Introducing the first alien into the game. This stage begins the initiation of the full alien array by creating an Alien class, organising sprites, and confirming that aliens can be called and rendered correctly within the main loop. (Code, 21)
 
 **Contains:**
 - Added Alien class (Code, 21)
-- Added a Graphics/ folder to store alien sprite images. (Code, 21)
-- Added an aliens sprite group to the Game class for managing all invader instance
-- Added test code inside the Game class to spawn a red alien to confirm rendering work
+- Added a 'Graphics/' folder to store alien sprite images. (Code, 21)
+- Added an aliens sprite group to the Game class for managing all alien actions
+- Added test code inside the Game class to spawn a single red alien to confirm that the rendering works
 - Using Reference 1 to help support and learn Space Invaders. 
 
 **Testing Performed:** 
@@ -86,14 +86,14 @@ Each entry has the following:
 
 **Commit:** [Implement NumPy-based alien grid generation](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/fa432e9c519ec7e820bf78f698c22251134f1c52)
 
-**Purpose:** To place the aliens using a scalable, efficient system that generates the entire alien fleet automatically. Using NumPy's vectorised operations enables consistent grid formation, clean code, and the option to extend to harder levels later on. (reference numpy)
+**Purpose:** To place the aliens using an efficient system that generates the entire alien fleet automatically. Using NumPy's vectorised operations has enabled consistent grid formation, clean code, and the possibility of extension to harder levels later on. (NumPy Developers, 2024)
 
 **Contains:**
-- Added an `alien_grid()` method that builds the formation of aliens using NumPy-generated coordinate arrays
-- Added vectorised calculation of alien positions, meaning there is no need for nested loops
-- Added row-based colour assignment, producing the classic layered invader appearance
-- Integrated the grid generator into game initialisation so the formation loads automatically when the game begins
-- Using Reference 3 to support and advice my creation.
+- Added an `alien_grid()` method that uses NumPy-generated coordinate arrays to generate the full alien grid.
+- Added vectorised calculation of alien positions, eliminating the need for nested loops
+- Added row-based colour assignment, producing the classic layered invader appearance and supporting the requirement for three alien types
+- Integrated the grid generator into game initialisation so the formation will automatically load when the game is ran.
+- Using Reference 3 to support and advise my code.
 
 **Testing Performed:**
 - To test this code, the aliens were drawn to the screen in formation. Spacing and colour coding can be seen:
@@ -106,13 +106,12 @@ Each entry has the following:
 
 **Commit:**[Add horizontal movement and edge-triggered downward shift](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/a8cec4b5615ef753f2baacdf8380f430e73a881e)
 
-**Purpose:** To give the alien fleet authentic Space-Invaders-style behaviour by enabling horizontal movement, detecting screen-edge collisions, and triggering a vertical drop when the formation changes direction. This creates the classic sweeping descent pattern and lays the groundwork for increasing difficulty as play continues.(reference clear code)
+**Purpose:** To give the alien fleet authentic Space-Invaders-style behaviour by enabling horizontal movement, detecting screen-edge collisions, and triggering a vertical drop when the formation changes direction. This fulfils the requirement to have the alien grid move from side-to-side as well as contributing to making the game more authentic with the vertical movement. (C Code, 2021)
 
 **Contains:**
-- Integrated horizontal movement by updating all aliens each frame using `self.alien_direction * self.alien_speed`.
-- Added edge detection logic inside `alien_finder()` that flips direction whenever any alien touches the left or right screen boundary.
-- Implemented `alien_move_down(distance)` to drop the entire alien formation vertically whenever a direction flip occurs.
-- Removed old redundant update call so alien movement is now fully handled through the modified update system.
+- Integrated side-to-side movement by updating all aliens each frame using `self.alien_direction * self.alien_speed`.
+- Added screen-edge detection logic inside `alien_finder()` that reverse the direction of the fleet whenever any alien touches the left or right screen boundary.
+- Implemented `alien_move_down(distance)` to drop the entire alien fleet vertically whenever a direction flip occurs.
 - Ensured movement and edge-checking are called each frame through the run() loop.
 
 **Testing Performed:**
@@ -130,7 +129,7 @@ Each entry has the following:
 
 **Commit**: [Add Laser class and implement timed random alien firing](https://github.com/HollyDBNU/Holly-Amelie-Space-Invaders/commit/38fdb2e4d49b11302a77544ab43d1e24dffd4371)
 
-**Purpose:** To introduce enemy projectile behaviour by allowing aliens to shoot at regular intervals. This update adds the dedicated Laser class, integrates timed firing through Pygame’s event system, and ensures fired lasers behave correctly within the game world. This is a key step toward enabling full combat interactions between the player and the alien fleet. reference cc
+**Purpose:** To introduce enemy firing behaviour by allowing random aliens to shoot at regular intervals. This update adds the dedicated Laser class, integrates timed firing through Pygame’s event system, and ensures fired lasers behave correctly within the game world. This is a key step toward allowing the game to function with an objective and a threat. (C Code, 2021)
 
 **Contains:** 
 - Added a new laser class for enemy projectiles
@@ -139,7 +138,7 @@ Each entry has the following:
 - Added code to destroy the laser when out of bounds for efficiency
 
 **Testing Performed:**
-- Confirmed that the `ALIENLASER `event fires approximately every 800ms using the following code. The output below confirms that the laser is working as expected.
+- Confirmed that the `ALIENLASER `event fires every 800ms using the following code. The output below confirms that the laser is working as expected.
 
 ```py
 if event.type == ALIENLASER:
@@ -162,9 +161,6 @@ if event.type == ALIENLASER:
 ```
 
 <img width="209" height="275" alt="Screenshot 2025-12-11 130949" src="https://github.com/user-attachments/assets/67683736-c732-4df8-9061-323220fbe019" />
-
-
-Visually confirmed that each spawned laser appears at the correct location and maintains the expected velocity.
 
 
 ---
@@ -172,12 +168,12 @@ Visually confirmed that each spawned laser appears at the correct location and m
 ## Entry 6
 Commit: Increase Aliens speed when killed
 
-Purpose: To implement the requirement that the alien formation becomes progressively faster as their numbers decrease. This introduces dynamic difficulty scaling, reflecting the original Space Invaders behaviour where the final few aliens move significantly faster than the full formation.
+Purpose: To implement the requirement that the aliens become progressively faster as their numbers decrease. This introduces difficulty scaling, reflecting the original Space Invaders behaviour where the final few aliens move significantly faster than the full fleet.
 
 Contains:
 
-* Logic in check_alien_speed_up() to increase alien_speed whenever the alien count decreases
-* Added code to kill a random alien when the spacebar is pressed to demonstrate for the individual requirement
+* Logic in check_alien_speed_up() to increase alien_speed whenever the alien count decreases.
+* Added code to kill a random alien when the spacebar is pressed to demonstrate for my individual requirement.
 
 Testing Performed:
 * Visual confirmation of aliens being 'killed' at random when spacebar pressed
@@ -205,20 +201,20 @@ if alien_count < self.previous_alien_count:
 
 Commit: Add Start Menu and NumPy powered difficulty modes
 
-Purpose: To introduce a functional start menu that appears before gameplay begins, allowing the player to choose a difficulty mode.
+Purpose: To introduce a functional start menu that appears before gameplay, allowing the player to select a difficulty mode.
 
 Contains:
 
-* Added self.show_menu, self.buttons, and supporting variables to enable menu display and input handling
-* Implemented draw_start_menu() to render:
-* The Space Invaders title
-* Easy / Medium / Hard buttons
-* Instruction tex
-* Added logic to record button rectangles for click detection
-* Prevented the main game from running while the menu is active by returning early in run() when self.show_menu is True
+* Added `self.show_menu`, `self.buttons`, and supporting variables to enable menu display and handle the input.
+* Implemented `draw_start_menu()` to render the start menu within.
+* The Space Invaders title.
+* Functional Easy / Medium / Hard buttons.
+* Instruction text.
+* Added logic to record button rectangles for click detection.
+* Prevented the main game from running while the menu is active by returning early in run() when self.show_menu is True.
 
 Testing Performed:
-* Verified the menu renders correctly on launch, including title and three selectable options. Further testing occurred once difficulty levels has been established.
+* Verified the menu renders correctly on launch, including the title and three selectable options. Further testing will take place once the code for the difficulty levels have been put in place
 
 
 <img width="600" height="600" alt="start_menu_screenshot" src="https://github.com/user-attachments/assets/dd91c841-b345-462a-9808-293b5c0ed7e1" />
@@ -233,26 +229,28 @@ Commit: Integrate start menu, difficulty selection, and NumPy alien updates
 Purpose: To configure game behaviour based on selected difficulty and connect this into the alien movement system and timed alien shooting mechanic. To implement this I used NumPy to generate alien patterns (NumPy Developers, 2024)
 
 Contains:
-* Added set_difficulty(level) to configure:
-* use_numpy toggle
-* Vertical movement patterns for Medium and Hard(sine, sine+phase)
-* speed_multiplier
-* alien_timer_interval
-* Automatic rebuilding of alien NumPy arrays through create_alien_positions() once difficulty is selected
+* Added `set_difficulty(level)` to set variables unique to each level.
+* use_numpy toggle.
+* Vertical movement patterns for Medium and Hard(sine, sine+phase).
+* `speed_multiplier`
+* `alien_timer_interval`
+* Automatic building of alien NumPy arrays through `create_alien_positions()` once difficulty is selected
 
 Integrated timed alien firing using:
 
-* ALIENLASER = pygame.USEREVENT + 1
-* pygame.time.set_timer(ALIENLASER, self.alien_timer_interval)
-* Ensured the main loop listens for ALIENLASER and triggers alien_shoot() accordingly
+* `ALIENLASER = pygame.USEREVENT + 1`
+* `pygame.time.set_timer(ALIENLASER, self.alien_timer_interval)`
+* Ensured the main loop waits for `ALIENLASER `and triggers `alien_shoot()` accordingly
 
 Testing Performed:
 * Raised and resolved Issue #1: Menu buttons drawn but clicks do not register.
-* Raised and resolved Issue #2: Aliens stop moving left/right when NumPy movement patterns are enabled
-* Raised and resolved Issue #6: Vertical distortion when aliens die in Medium and Hard
-* Raised and resolved Issue #7: Fleet does not move down on wall collision in Medium/Hard (NumPy movement enabled)
-* Visually confirmed that each level has a fleet in a coherent grid, and movement is expected.
-* Confirmed that each levels speed still increases when aliens are killed using the following code:
+* Raised and resolved Issue #2: Aliens stop moving left/right when NumPy movement patterns are enabled.
+* Raised and resolved Issue #6: Vertical distortion when aliens die in Medium and Hard.
+* Raised and resolved Issue #7: Fleet does not move down on wall collision in Medium/Hard (NumPy movement enabled).
+* Visually confirmed that each level renders the aliens in the expected grid, and movement is as expected.
+* Confirmed that each levels speed still increases when aliens are killed using the following code within the `check_alien_speed_up` method:
+
+`print('Speed', self.alien_speed)`
 
 Easy:
 
@@ -272,15 +270,14 @@ Hard:
 
 Commit: Add Custom Fonts and start screen graphic
 
-Purpose: To enhance the presentation quality of the start menu by introducing custom typography and adding a visual graphic asset. This update supports a more polished and thematic introduction to the game, improving user experience before gameplay begins.
+Purpose: To improve the presentation of the start menu by introducing a custom font (Nguyen, 2024) and a scrolling graphic asset (FontSpace, 2000). This addition supports a more thematic introduction to the game.
 
 Contains:
 
-* Imported custom font files for the title text (Nguyen, 2024) and animated graphic element ((FontSpace, 2000).
-* Updated draw_start_menu() to use the custom font
-* Added a start screen graphic element beneath the title
-* Used horizontal scrolling logic for the graphic using inv_x1, inv_x2, and inv_speed to create a continuous animated effect.
-* Supported by using Reference 2.
+* Imported custom font files for the title text (Nguyen, 2024) and a scrolling graphic element (FontSpace, 2000).
+* Updated draw_start_menu() to use the custom font.
+* Added a start screen graphic element beneath the title.
+* Used horizontal scrolling logic for the graphic using inv_x1, inv_x2, and inv_speed to create a scrolling effect.
 
 Testing Performed:
 
@@ -288,8 +285,7 @@ Testing Performed:
 
 Visual confirmation of start screen displaying correctly:
 
-## Amelie Insert Here ##  
-
+![Start Screen with Graphics](https://github.com/user-attachments/assets/1c1f5212-627e-4610-ab4c-0bbce4b9e722)
 
 ---
 
@@ -300,7 +296,7 @@ Overview: Incorporated my requirement into the main game loop of the project.
 What I added:
 
 * Connected my classes to MAINGAME.py
-* Integrated collision logic
+* Integrated collision logic (C Code, 2021)
 * Ensured compatibility with other requirements
 * Tested the integrated build upon completion
 
@@ -332,6 +328,7 @@ Reference 3 - FontSpace (2000) Invaders Font, designed by dustBUST. Available at
 
 Reference 4 - NumPy Developers, 2024. NumPy Documentation. Available at: https://numpy.org/doc/
 [Accessed 18 Nov. 2025].
+
 
 ---
 
